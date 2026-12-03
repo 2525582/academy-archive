@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090b">
+<meta name="description" content="名門学園の生徒記録アーカイブ。西園寺詩織と華園棘薔薇、二人のライバルの専用記録。">
+<title>ACADEMY ARCHIVE — 詩織と棘薔薇</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+<div class="intro" id="introOverlay" aria-hidden="true">
+  <div class="intro-inner">
+    <p class="intro-line l1">ACADEMY ARCHIVE — STUDENT RECORD SYSTEM</p>
+    <p class="intro-line l2">OPENING THE SCHOOL REGISTER ...</p>
+    <div class="intro-log">
+      <p>LOADING STUDENT RECORDS .......... OK</p>
+      <p>LOADING TIMETABLE ................ OK</p>
+      <p>LOADING CLASSROOM DATA ........... OK</p>
+      <p>RESTORING AFTER-SCHOOL TRACES .... OK</p>
+    </div>
+    <div class="intro-bar"><span id="introBarFill"></span></div>
+    <p class="intro-pct" id="introPct">0%</p>
+    <p class="intro-line l3">2 RECORDS FOUND</p>
+    <p class="intro-line l4">CLASS REGISTER — 2名のみ記録</p>
+  </div>
+</div>
+<div class="noise" aria-hidden="true"></div>
+<div class="scanlines" aria-hidden="true"></div>
+
+<div class="site-shell">
+<header class="topbar">
+  <a class="brand" href="#" data-home aria-label="Return to entry">
+    <span class="brand-mark">A<span>/</span></span>
+    <span class="brand-copy">ACADEMY ARCHIVE<small>STUDENT RECORD — SHIORI &amp; IBARA</small></span>
+  </a>
+  <div class="top-meta"><span class="status-dot"></span> ACADEMY SYSTEM <span class="meta-divider">/</span> <span id="clock">00:00:00</span> <span class="meta-divider">/</span> <span id="syncLabel">SYNC 0%</span></div>
+  <button class="menu-trigger" id="menuTrigger" aria-label="Open navigation"><span></span><span></span></button>
+</header>
+
+<main>
+<!-- ENTRY -->
+<section class="screen screen-entry is-active" id="entryScreen">
+  <div class="entry-bg" aria-hidden="true"><img src="images/shiori.jpg" alt=""><img src="images/ibara.jpg" alt=""></div>
+  <div class="entry-grid-bg" aria-hidden="true"></div>
+  <div class="entry-emblem" aria-hidden="true"><span>SAIONJI</span><i></i><span>HANAZONO</span></div>
+  <div class="entry-content">
+    <p class="eyebrow"><span class="eyebrow-line"></span> STUDENT REGISTER — 名門学園 生徒記録</p>
+    <h1><span>ACADEMY</span><br><em>ARCHIVE</em><span class="title-period">.</span></h1>
+    <p class="entry-names">SAIONJI SHIORI <span>—</span> HANAZONO IBARA</p>
+    <p class="entry-description">放課後の教室に残る、二人の記録。<br>完璧な令嬢と、美しき謎 — 譲らないライバル同士の生徒録。</p>
+    <button class="enter-button" id="enterButton"><span>ENTER THE ACADEMY</span><b>→</b></button>
+    <div class="entry-timetable" aria-hidden="true">
+      <span>1限 — RECORDS</span><span>2限 — RELATION</span><span>3限 — VOICES</span><span>4限 — GALLERY</span><span>放課後 — WORLD</span>
+    </div>
+  </div>
+  <div class="entry-bottom"><span>EST. ACADEMY</span><span>REGISTER No. 001 — 002</span><span>AFTER SCHOOL</span></div>
+</section>
+
+<!-- INDEX -->
+<section class="screen" id="indexScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> THE REGISTER / 01 — 1限目</p><h2>STUDENT <em>INDEX</em></h2></div>
+    <p class="section-note">SELECT A STUDENT<br><span>生徒を選択してください</span></p>
+  </div>
+  <div class="index-toolbar"><span>2 RECORDS</span><span class="toolbar-rule"></span><span>REGISTER STATUS : <b>OPEN</b></span></div>
+  <div class="character-grid" id="characterGrid"></div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF INDEX</span></footer>
+</section>
+
+<!-- PROFILE -->
+<section class="screen" id="profileScreen" aria-hidden="true">
+  <div class="profile-topline"><span id="profileSerial">RECORD / 001</span><span>STUDENT INFORMATION — 生徒記録</span><button id="backButton" class="back-button"><b>←</b> BACK TO INDEX</button></div>
+  <div class="profile-layout">
+    <div class="profile-visual">
+      <div class="visual-frame"></div>
+      <div class="visual-photo" id="profilePortrait"></div>
+      <div class="visual-stamp" id="profileStamp">A—001</div>
+      <div class="visual-caption">FIG. 01 <span>—</span> STUDENT VISUAL</div>
+    </div>
+    <div class="profile-information">
+      <p class="eyebrow"><span class="eyebrow-line"></span> ACADEMY STUDENT</p>
+      <p class="profile-kana" id="profileReading">READING / —</p>
+      <h2 id="profileName">NAME</h2>
+      <p class="theme-code" id="profileTheme"></p>
+      <p class="profile-quote" id="profileQuote"></p>
+      <div class="profile-tags" id="profileTags"></div>
+      <div class="detail-grid" id="detailGrid"></div>
+    </div>
+  </div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span id="profileFooter">RECORD 001</span></footer>
+</section>
+
+<!-- RELATIONSHIP -->
+<section class="screen" id="relationScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> CONNECTIONS / 02 — 2限目</p><h2>RELATION<em>SHIP</em></h2></div>
+    <p class="section-note">RIVALS IN THE SAME ACADEMY<br><span>関係性</span></p>
+  </div>
+  <div class="relation-wrap">
+    <div class="relation-pair">
+      <button class="relation-node" data-open="001"><span class="rn-id">RECORD / 001</span><b>SHIORI</b><small>西園寺 詩織</small></button>
+      <div class="relation-link"><span>RIVALS</span><i>ライバル</i></div>
+      <button class="relation-node" data-open="002"><span class="rn-id">RECORD / 002</span><b>IBARA</b><small>華園 棘薔薇</small></button>
+      <p class="relation-note">互いに一歩も譲らない好敵手。顔を合わせれば口論になるのに、誰よりも相手の才能と実力を認めている。</p>
+      <div class="relation-two">
+        <div><h3>詩織から見た棘薔薇</h3><p id="relationShiori"></p></div>
+        <div><h3>棘薔薇から見た詩織</h3><p id="relationIbara"></p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF RELATIONSHIP</span></footer>
+</section>
+
+<!-- QUOTES -->
+<section class="screen" id="quotesScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> VOICES / 03 — 3限目</p><h2>QUOTES<span class="title-period">.</span></h2></div>
+    <p class="section-note">WORDS LEFT IN THE CLASSROOM<br><span>セリフ集</span></p>
+  </div>
+  <div class="quotes-list" id="quotesList"></div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF QUOTES</span></footer>
+</section>
+
+<!-- GALLERY -->
+<section class="screen" id="galleryScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> VISUAL RECORDS / 04 — 4限目</p><h2>GALL<em>ERY</em></h2></div>
+    <p class="section-note">EVERY FACE ON RECORD<br><span>ギャラリー</span></p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF GALLERY</span></footer>
+</section>
+
+<!-- WORLD -->
+<section class="screen" id="worldScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> THE ACADEMY / 05 — 放課後</p><h2>WO<em>RLD</em></h2></div>
+    <p class="section-note">THE SCHOOL THEY STAND IN<br><span>世界観</span></p>
+  </div>
+  <div class="world-body">
+    <p class="world-lead">名門の学園で、頂点を譲らない二人がいる。<br>完璧を求め続ける令嬢と、自らの美と価値を貫く謎の生徒。</p>
+    <div class="world-sec chalk">
+      <h3>THE ACADEMY / 学園</h3>
+      <p>西園寺詩織と華園棘薔薇が記録される場所は、礼儀作法や教養、あらゆる分野で一流が求められる世界。二人はその中で互いを強く意識し合い、誰よりも相手に負けたくないと願い続けている。</p>
+    </div>
+    <div class="world-sec">
+      <h3>THE PERFECTIONIST / 詩織の立ち位置</h3>
+      <p>名家・西園寺家の令嬢として生まれ、幼い頃から一流であることを求められてきた詩織。努力によって身につけた実力こそが最大の武器であり、観察力と分析力で相手の些細な変化や癖を見抜く。</p>
+    </div>
+    <div class="world-sec">
+      <h3>THE ENIGMA / 棘薔薇の立ち位置</h3>
+      <p>華園家に生まれ、幼い頃から周囲の注目を集めてきた棘薔薇。黒い学ランと、後頭部の大きな黒いリボンが目印。リボンは亡き母の形見で、自らの価値は他人に決めさせないと考えている。</p>
+    </div>
+    <div class="world-sec">
+      <h3>TIMETABLE / 二人の時間割</h3>
+      <div class="timeline">
+        <div class="tl-item"><span class="tl-when">登校</span><p>整った佇まいの詩織と、華やかな棘薔薇。二人が現れるだけで、周囲の空気が変わる。</p></div>
+        <div class="tl-item"><span class="tl-when">授業</span><p>学業、芸術、礼儀作法 — あらゆる分野で高い能力を発揮する詩織と、洞察力と直感で場を読む棘薔薇が競い合う。</p></div>
+        <div class="tl-item"><span class="tl-when">放課後</span><p>顔を合わせれば口論。それでも互いの努力と実力を、誰よりも認めている。</p></div>
+      </div>
+    </div>
+    <div class="world-sec">
+      <h3>TERMS / 用語</h3>
+      <div class="terms">
+        <div class="term"><b>西園寺家</b><p>詩織が生まれた名家。一流であることが求められる家。</p></div>
+        <div class="term"><b>華園家</b><p>棘薔薇が生まれた家。幼い頃から注目を集めてきた。</p></div>
+        <div class="term"><b>黒いリボン</b><p>棘薔薇の後頭部の大きな黒いリボン。亡き母の形見で、何より大切な宝物。</p></div>
+        <div class="term"><b>ライバル</b><p>互いに一歩も譲らない関係。絶対に負けたくない相手。</p></div>
+      </div>
+    </div>
+  </div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF WORLD</span></footer>
+</section>
+
+<!-- ABOUT -->
+<section class="screen" id="aboutScreen" aria-hidden="true">
+  <div class="section-heading">
+    <div><p class="eyebrow"><span class="eyebrow-line"></span> ABOUT / 06</p><h2>AB<em>OUT</em></h2></div>
+    <p class="section-note">WHAT IS ACADEMY ARCHIVE<br><span>このサイトについて</span></p>
+  </div>
+  <div class="about-body">
+    <p class="about-lead">ACADEMY ARCHIVE — 詩織と棘薔薇</p>
+    <p class="about-text">ぱんだの創作キャラクター、西園寺詩織と華園棘薔薇について説明する専用サイトです。全キャラまとめ「AFTERIMAGE」の中から二人の記録だけを取り出し、学園の生徒録として収めました。</p>
+    <div class="about-stats">
+      <div><span>RECORDS</span><b>2</b></div>
+      <div><span>ACADEMY SYNC</span><b id="aboutSync">0%</b></div>
+      <div><span>FRAMES</span><b>2</b></div>
+      <div><span>AUTHOR</span><b>ぱんだ</b></div>
+    </div>
+    <p class="about-note">つながる記録 — <a class="about-link" href="https://2525582.github.io/afterimage/" target="_blank" rel="noopener">CHARACTER ARCHIVE — AFTERIMAGE</a>（全キャラまとめ。二人は RECORD 001 / 002 として記録されています）</p>
+    <button class="reset-button" id="resetViewed">RESET VIEWED — 見た記録をリセット</button>
+    <p class="about-note">キャラを開くと SYNC が上がります。2人とも見ると 100% — COMPLETE。</p>
+  </div>
+  <footer class="screen-footer"><span>ACADEMY ARCHIVE</span><span>END OF ABOUT</span></footer>
+</section>
+</main>
+
+<div class="transition-wipe" id="transitionWipe" aria-hidden="true"></div>
+<div class="splash" id="splashOverlay" aria-hidden="true">
+  <p class="splash-meta" id="splashMeta">RECORD / 001 — OPENING</p>
+  <h2 class="splash-name" id="splashName">SHIORI</h2>
+  <p class="splash-reading" id="splashReading"></p>
+  <p class="splash-warn">STUDENT RECORD — DO NOT LOOK AWAY</p>
+</div>
+
+<div class="menu-overlay" id="menuOverlay" aria-hidden="true">
+  <button class="menu-close" id="menuClose">CLOSE ×</button>
+  <p class="menu-head">ACADEMY TIMETABLE — 時間割を選択</p>
+  <nav id="menuNav">
+    <button data-nav="entry"><span class="m-num">00</span><span class="m-period">登校</span><span class="m-main">TOP<small>トップ画面</small></span><span class="m-meta">START</span></button>
+    <button data-nav="index"><span class="m-num">01</span><span class="m-period">1限</span><span class="m-main">STUDENT INDEX<small>生徒一覧</small></span><span class="m-meta">2 RECORDS</span></button>
+    <button data-nav="relation"><span class="m-num">02</span><span class="m-period">2限</span><span class="m-main">RELATIONSHIP<small>相関図</small></span><span class="m-meta">1 PAIR</span></button>
+    <button data-nav="quotes"><span class="m-num">03</span><span class="m-period">3限</span><span class="m-main">QUOTES<small>セリフ集</small></span><span class="m-meta">2 VOICES</span></button>
+    <button data-nav="gallery"><span class="m-num">04</span><span class="m-period">4限</span><span class="m-main">GALLERY<small>ギャラリー</small></span><span class="m-meta">2 FRAMES</span></button>
+    <button data-nav="world"><span class="m-num">05</span><span class="m-period">放課後</span><span class="m-main">WORLD<small>世界観</small></span><span class="m-meta">READ</span></button>
+    <button data-nav="about"><span class="m-num">06</span><span class="m-period">下校</span><span class="m-main">ABOUT<small>このサイトについて</small></span><span class="m-meta">INFO</span></button>
+  </nav>
+  <p class="menu-foot">ACADEMY ARCHIVE — SYNC <span id="menuSync">0%</span></p>
+</div>
+</div>
+<script src="script.js?v=1"></script>
+</body>
+</html>
